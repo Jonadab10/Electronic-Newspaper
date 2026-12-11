@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f2">
+  <meta name="description" content="An in-depth look at the Airbus A350, its design, range and place in modern aviation.">
+  <title>Airframe — The Airbus A350</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f4f2;
+      --surface: #fff;
+      --ink: #202326;
+      --muted: #73777b;
+      --line: #dedfdd;
+      --accent: #535b61;
+      --soft: #e9eae8;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topline { height: 5px; background: var(--ink); }
+    .masthead { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.62); }
+    .masthead-inner { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .brand-mark { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:#fff; font-size:17px; font-weight:750; letter-spacing:-.08em; }
+    .brand-name { font-size:15px; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    .brand-tag { color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    nav { display:flex; align-items:center; gap:28px; }
+    nav a { color:#555a5e; text-decoration:none; font-size:13px; font-weight:600; }
+    nav a:hover, nav a:focus-visible { color:#111; text-decoration:underline; text-underline-offset:5px; }
+    .edition { color:var(--muted); font-size:12px; }
+    .hero { padding:50px 0 34px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:24px; height:1px; background:var(--accent); }
+    h1 { max-width:860px; margin:14px 0 12px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(42px, 7vw, 76px); line-height:.99; font-weight:500; letter-spacing:-.045em; }
+    .dek { max-width:700px; margin:0; color:#62676b; font-family:Georgia, "Times New Roman", serif; font-size:clamp(18px, 2.4vw, 22px); line-height:1.5; }
+    .byline { display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:23px; color:var(--muted); font-size:12px; }
+    .byline strong { color:var(--ink); font-weight:650; }
+    .hero-image { position:relative; margin:0; overflow:hidden; background:#d7d9d9; }
+    .hero-image img { display:block; width:100%; height:clamp(260px, 48vw, 520px); object-fit:cover; object-position:center 48%; }
+    figcaption { padding:10px 14px; color:#666b6f; background:#ececea; font-size:11px; }
+    .content-grid { display:grid; grid-template-columns:minmax(0, 1fr) 270px; gap:68px; padding:48px 0 64px; align-items:start; }
+    article { max-width:720px; }
+    .intro { color:#34383b; font-family:Georgia, "Times New Roman", serif; font-size:21px; line-height:1.65; }
+    article h2 { margin:42px 0 13px; font-family:Georgia, "Times New Roman", serif; font-size:30px; line-height:1.2; font-weight:500; letter-spacing:-.025em; }
+    article p { margin:0 0 19px; color:#4e5357; }
+    .pullquote { margin:30px 0; padding:7px 0 7px 22px; border-left:2px solid #83898d; color:#303437; font-family:Georgia, "Times New Roman", serif; font-size:23px; line-height:1.45; }
+    .article-image { margin:28px 0; }
+    .article-image img { display:block; width:100%; max-height:390px; object-fit:cover; background:var(--soft); }
+    aside { position:sticky; top:24px; }
+    .fact-card { padding:23px; border:1px solid var(--line); background:var(--surface); }
+    .fact-card h2 { margin:0 0 18px; font-size:12px; letter-spacing:.15em; text-transform:uppercase; }
+    .fact { display:flex; justify-content:space-between; gap:18px; padding:12px 0; border-top:1px solid var(--line); font-size:13px; }
+    .fact span:first-child { color:var(--muted); }
+    .fact strong { text-align:right; font-weight:650; }
+    .read-more { margin-top:18px; padding:20px 22px; background:#e9eae8; }
+    .read-more h2 { margin:0 0 10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+    .read-more a { display:block; padding:8px 0; color:#454a4e; font-size:13px; text-decoration-thickness:1px; text-underline-offset:3px; }
+    footer { border-top:1px solid var(--line); background:#e9eae8; }
+    .footer-inner { display:flex; justify-content:space-between; gap:24px; padding:25px 0; color:#6b7074; font-size:12px; }
+    .footer-inner a { color:#42474b; }
+    :focus-visible { outline:3px solid #767d82; outline-offset:3px; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 32px, var(--max)); }
+      .masthead-inner { min-height:70px; flex-wrap:wrap; padding:14px 0; }
+      .brand-tag, .edition { display:none; }
+      nav { gap:18px; }
+      nav a { font-size:12px; }
+      .hero { padding-top:36px; }
+      .content-grid { grid-template-columns:1fr; gap:32px; padding-top:32px; }
+      article { max-width:none; }
+      aside { position:static; }
+      .fact-card { display:grid; grid-template-columns:1fr 1fr; column-gap:18px; }
+      .fact-card h2 { grid-column:1/-1; }
+      .fact { align-items:flex-start; }
+      .footer-inner { flex-direction:column; gap:4px; }
+    }
+    @media (max-width:420px) {
+      nav { width:100%; justify-content:space-between; order:2; padding-top:10px; border-top:1px solid var(--line); }
+      .masthead-inner { gap:12px; }
+      .fact-card { grid-template-columns:1fr; }
+      .fact-card h2 { grid-column:auto; }
+      .hero-image img { height:250px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="Airframe home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><span class="brand-name">Airframe</span><br><span class="brand-tag">A journal of modern flight</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#story">The story</a>
+        <a href="#design">Design</a>
+        <a href="#service">In service</a>
+      </nav>
+      <span class="edition">Aviation · Feature</span>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="page-title">
+      <div class="eyebrow">Aircraft profile <span>·</span> 8 min read</div>
+      <h1 id="page-title">The Airbus A350</h1>
+      <p class="dek">How a clean-sheet wide-body brought a new generation of materials, efficiency and comfort to long-haul travel.</p>
+      <div class="byline"><span>Words by <strong>Jonadab Ideyi</strong></span><span>Commercial aviation</span></div>
+    </section>
+    <div class="wrap">
+      <figure class="hero-image">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg" alt="An Airbus A350-941 during flight testing" fetchpriority="high">
+        <figcaption>The Airbus A350 was designed for efficient long-distance travel. Photo: Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div class="wrap content-grid">
+      <article id="story">
+        <p class="intro">The Airbus A350 is a long-range, wide-body twin-engine airliner developed and produced by Airbus. Built around a new airframe and advanced materials, it was designed to connect cities across the world with greater efficiency.</p>
+        <p>Airbus first proposed an A350 development based on the A330 in 2004, in response to Boeing’s 787 Dreamliner. In 2006, the company changed direction and began work on a clean-sheet design known as the XWB, or “extra wide body.”</p>
+        <h2 id="design">A new kind of wide-body</h2>
+        <p>The A350 is the first Airbus aircraft made largely from carbon-fibre-reinforced polymer. Its fuselage was designed around a nine-abreast economy cabin, offering a wider cross-section than the A330 and A340. The aircraft is powered by two Rolls-Royce Trent XWB high-bypass turbofan engines.</p>
+        <blockquote class="pullquote">A lighter structure and a carefully designed cabin make the A350 a distinctly modern long-haul aircraft.</blockquote>
+        <p>The A350-900 has a range of around 8,100 nautical miles. The longer A350-1000 can accommodate 350 to 410 passengers and has a maximum range of about 8,700 nautical miles. Pilots with an A330 type rating can also qualify to fly the A350 through a common type-rating program.</p>
+        <figure class="article-image">
+          <img src="singapore-airline.jpg" alt="Singapore Airlines aircraft, representing a major A350 operator" loading="lazy">
+          <figcaption>Singapore Airlines is among the A350’s largest operators.</figcaption>
+        </figure>
+        <h2 id="service">From first flight to global routes</h2>
+        <p>The A350 prototype first flew in Toulouse, France, on 14 June 2013. The A350-900 entered commercial service with Qatar Airways in January 2015, followed by the A350-1000 in February 2018.</p>
+        <p>The aircraft succeeds the Airbus A340 and competes in the long-haul market with Boeing’s 787 and 777 families. Airlines use the A350 on routes that range from busy intercontinental corridors to some of the world’s longest nonstop journeys.</p>
+        <h2>Sources</h2>
+        <p>Background reading: <a href="https://en.wikipedia.org/wiki/Airbus_A350" target="_blank" rel="noopener noreferrer">Airbus A350 overview</a> and <a href="https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a350-family" target="_blank" rel="noopener noreferrer">Airbus A350 family</a>.</p>
+      </article>
+      <aside aria-label="Aircraft facts and related reading">
+        <section class="fact-card">
+          <h2>At a glance</h2>
+          <div class="fact"><span>Manufacturer</span><strong>Airbus</strong></div>
+          <div class="fact"><span>First flight</span><strong>14 June 2013</strong></div>
+          <div class="fact"><span>Engine</span><strong>Rolls-Royce Trent XWB</strong></div>
+          <div class="fact"><span>Configuration</span><strong>Twin-engine wide-body</strong></div>
+          <div class="fact"><span>Variants</span><strong>A350-900 · A350-1000</strong></div>
+        </section>
+        <section class="read-more">
+          <h2>Explore further</h2>
+          <a href="https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a350-family" target="_blank" rel="noopener noreferrer">Meet the A350 family ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Airbus_A350" target="_blank" rel="noopener noreferrer">A350 background ↗</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© 2026 Airframe · An independent aviation feature</span><span>Written by Jonadab Ideyi · <a href="mailto:abbidecglobal@gmail.com">Contact</a></span></div>
+  </footer>
+</body>
+</html>
