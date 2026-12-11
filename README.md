@@ -1,2 +1,2 @@
 # Electronic-Newspaper
-Electronix newspaper project 'bout Airbus A350
+Electronic newspaper project about Airbus A350
